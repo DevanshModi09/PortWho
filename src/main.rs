@@ -18,4 +18,15 @@ fn main() {
         return;
     }
 };
+let output = Command::new("lsof")
+    .arg("-i")
+    .arg(format!(":{port}"))
+    .output()
+    .expect("could not run lsof");
+if output.stdout.is_empty() {
+    println!("nothing is running on port {port}");
+} else {
+    let text = String::from_utf8_lossy(&output.stdout);
+    println!("{text}");
+}
 }
